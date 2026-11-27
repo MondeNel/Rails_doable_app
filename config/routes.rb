@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  root "projects#index"
   resources :todos
 
   # This resources helper methood would provide all the routes below

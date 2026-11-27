@@ -1,7 +1,41 @@
-<h1>Todos</h1>
+<div class="max-w-xl mx-auto mt-12 p-6 sm:p-8 bg-white rounded-2xl shadow-sm border border-slate-200">
+  <%# Header Section %>
+  <div class="flex items-center justify-between border-b border-slate-100 pb-5 mb-6">
+    <h1 class="text-2xl font-bold text-slate-900 tracking-tight">
+      Todos
+    </h1>
+    
+    <%= link_to "New Project", new_project_path, 
+        class: "px-3.5 py-2 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-xs transition-colors" %>
+  </div>
 
-<ul>
-    <% @projects.each do |project| %> 
-        <li><%= link_to project.name, project_path(project) %></li> 
-    <%end%>
-</ul>
+  <%# Projects List %>
+  <% if @projects.any? %>
+    <ul class="space-y-2.5">
+      <% @projects.each do |project| %>
+        <li>
+          <%= link_to project_path(project), class: "group flex items-center justify-between p-4 rounded-xl border border-slate-100 bg-slate-50/50 hover:bg-slate-50 hover:border-slate-200 transition-all" do %>
+            <span class="font-semibold text-slate-800 group-hover:text-indigo-600 transition-colors">
+              <%= project.name %>
+            </span>
+
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-medium text-slate-500 bg-white px-2.5 py-1 rounded-full border border-slate-200/80">
+                <%= pluralize(project.todos.count, "task") %>
+              </span>
+              <span class="text-slate-400 group-hover:text-indigo-600 group-hover:translate-x-0.5 transition-all">
+                →
+              </span>
+            </div>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <div class="text-center py-10">
+      <p class="text-slate-500 text-sm mb-4">No projects yet. Create one to get started!</p>
+      <%= link_to "Create your first project", new_project_path, 
+          class: "inline-flex items-center px-4 py-2 text-sm font-semibold text-indigo-600 bg-indigo-50 hover:bg-indigo-100 rounded-xl transition-colors" %>
+    </div>
+  <% end %>
+</div>

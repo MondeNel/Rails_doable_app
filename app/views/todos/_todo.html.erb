@@ -1,27 +1,52 @@
-<div id="<%= dom_id todo %>">
-  <div>
-    <strong>Name:</strong>
-    <%= todo.name %>
+<div id="<%= dom_id todo %>" class="space-y-6">
+  <%# Header: Todo Name & Status Badge %>
+  <div class="flex items-start justify-between gap-4 border-b border-slate-100 pb-5">
+    <h1 class="text-2xl font-bold text-slate-900 tracking-tight">
+      <%= todo.name %>
+    </h1>
+
+    <% if todo.completed %>
+      <span class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+        ✅ Completed
+      </span>
+    <% else %>
+      <span class="shrink-0 inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+        Pending
+      </span>
+    <% end %>
   </div>
 
+  <%# Description Section %>
   <div>
-    <strong>Description:</strong>
-    <%= todo.description %>
+    <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
+      Description
+    </h2>
+    <% if todo.description.present? %>
+      <p class="text-slate-700 leading-relaxed whitespace-pre-line">
+        <%= todo.description %>
+      </p>
+    <% else %>
+      <p class="text-slate-400 italic text-sm">No description provided.</p>
+    <% end %>
   </div>
 
-  <div>
-    <strong>Completed:</strong>
-    <%= todo.completed %>
-  </div>
+  <%# Metadata Grid: Priority & Project %>
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+      <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">
+        Priority
+      </span>
+      <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-sm font-semibold bg-white text-slate-800 border border-slate-200 shadow-2xs">
+        <%= todo.priority.presence || "None" %>
+      </span>
+    </div>
 
-  <div>
-    <strong>Priority:</strong>
-    <%= todo.priority %>
+    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+      <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">
+        Project
+      </span>
+      <%= link_to todo.project.name, project_path(todo.project), 
+          class: "inline-flex items-center text-sm font-semibold text-indigo-600 hover:text-indigo-800 hover:underline transition-colors" %>
+    </div>
   </div>
-
-  <div>
-    <strong>Project:</strong>
-    <%= link_to todo.project.name, project_path(todo.project) %>
-  </div>
-
 </div>

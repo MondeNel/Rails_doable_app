@@ -1,16 +1,50 @@
-<p style="color: green"><%= notice %></p>
-
 <% content_for :title, "Todos" %>
 
-<h1>Todos</h1>
+<div class="max-w-xl mx-auto mt-12">
+  <%# Flash Notice Alert %>
+  <% if notice.present? %>
+    <div class="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-medium flex items-center gap-2">
+      <span>✅</span>
+      <p><%= notice %></p>
+    </div>
+  <% end %>
 
-<div id="todos">
-  <% @todos.each do |todo| %>
-    <%= render todo %>
-    <p>
-      <%= link_to "Show this todo", todo %>
-    </p>
+  <%# Page Header %>
+  <div class="flex items-center justify-between mb-6 px-1">
+    <div>
+      <h1 class="text-2xl font-bold text-slate-900 tracking-tight">
+        Todos
+      </h1>
+      <p class="text-sm text-slate-500 mt-0.5">
+        <%= pluralize(@todos.count, "task") %> across all projects
+      </p>
+    </div>
+
+    <%= link_to "New todo", new_todo_path, 
+        class: "px-4 py-2 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-xs transition-colors" %>
+  </div>
+
+  <%# Todos Feed %>
+  <% if @todos.any? %>
+    <div id="todos" class="space-y-6">
+      <% @todos.each do |todo| %>
+        <div class="p-6 sm:p-8 bg-white rounded-2xl shadow-sm border border-slate-200">
+          <%= render todo %>
+
+          <div class="mt-6 pt-4 border-t border-slate-100 flex justify-end">
+            <%= link_to todo, class: "inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 hover:text-indigo-800 transition-colors" do %>
+              <span>Show this todo</span>
+              <span>→</span>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="p-10 bg-white rounded-2xl shadow-sm border border-slate-200 text-center">
+      <p class="text-slate-500 text-sm mb-4">No todos yet. Create your first task to get started!</p>
+      <%= link_to "Create a todo", new_todo_path, 
+          class: "inline-flex items-center px-4 py-2 text-sm font-semibold text-indigo-600 bg-indigo-50 hover:bg-indigo-100 rounded-xl transition-colors" %>
+    </div>
   <% end %>
 </div>
-
-<%= link_to "New todo", new_todo_path %>

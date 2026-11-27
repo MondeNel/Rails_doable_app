@@ -1,12 +1,25 @@
 <% content_for :title, "Editing todo" %>
 
-<h1>Editing todo</h1>
+<div class="max-w-xl mx-auto mt-12 p-6 sm:p-8 bg-white rounded-2xl shadow-sm border border-slate-200">
+  <%# Header %>
+  <div class="border-b border-slate-100 pb-5 mb-6">
+    <h1 class="text-2xl font-bold text-slate-900 tracking-tight">
+      Editing todo
+    </h1>
+    <p class="text-sm text-slate-500 mt-1">
+      Update the task details for <span class="font-medium text-slate-700"><%= @todo.name %></span>.
+    </p>
+  </div>
 
-<%= render "form", todo: @todo %>
+  <%# Form Partial %>
+  <%= render "form", todo: @todo %>
 
-<br>
-
-<div>
-  <%= link_to "Show this todo", @todo %> |
-  <%= link_to "Back to todos", todos_path %>
+  <%# Bottom Navigation Links %>
+  <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between text-sm">
+    <%= link_to "← Back to todos", todos_path, 
+        class: "font-medium text-slate-500 hover:text-slate-800 transition-colors" %>
+    
+    <%= link_to "Show this todo", @todo, 
+        class: "font-semibold text-indigo-600 hover:text-indigo-800 transition-colors" %>
+  </div>
 </div>

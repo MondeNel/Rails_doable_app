@@ -1,10 +1,32 @@
-<p style="color: green"><%= notice %></p>
+<div class="max-w-xl mx-auto mt-12">
+  <%# Flash Notice Alert %>
+  <% if notice.present? %>
+    <div class="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-medium flex items-center gap-2">
+      <span>✅</span>
+      <p><%= notice %></p>
+    </div>
+  <% end %>
 
-<%= render @todo %>
+  <%# Main Todo Card %>
+  <div class="p-6 sm:p-8 bg-white rounded-2xl shadow-sm border border-slate-200">
+    <%# Rendered Todo Partial %>
+    <div class="mb-8">
+      <%= render @todo %>
+    </div>
 
-<div>
-  <%= link_to "Edit this todo", edit_todo_path(@todo) %> |
-  <%= link_to "Back to todos", todos_path %>
+    <%# Footer Actions %>
+    <div class="pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <%= link_to "Edit this todo", edit_todo_path(@todo), 
+            class: "px-4 py-2 text-sm font-semibold text-indigo-600 bg-indigo-50 hover:bg-indigo-100 rounded-lg transition-colors" %>
+        
+        <%= link_to "Back to todos", todos_path, 
+            class: "text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors" %>
+      </div>
 
-  <%= button_to "Destroy this todo", @todo, method: :delete %>
+      <%= button_to "Destroy this todo", @todo, 
+          method: :delete,
+          class: "px-4 py-2 text-sm font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-lg transition-colors cursor-pointer" %>
+    </div>
+  </div>
 </div>
